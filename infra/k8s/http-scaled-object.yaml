@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: interesting-brahmagupta-0a17200a84-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-3e7a8d-coll-9cdb7d8575c84527ab17cb02cf535750/ # e.g. /infallible-naveen-... interesting-brahmagupta-0a17200a84/
+  scaleTargetRef:
+    name: interesting-brahmagupta-0a17200a84-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: interesting-brahmagupta-0a17200a84-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
